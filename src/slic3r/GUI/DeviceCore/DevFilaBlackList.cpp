@@ -643,7 +643,8 @@ DevFilaBlacklist::CheckResult DevFilaBlacklist::check_filaments_in_blacklist(con
 
     // if skip_ams_blacklist_check is true, change prohibition to critical warning so that the print
     // is no longer blocked while the message keeps the highest non-blocking severity
-    if (GUI::wxGetApp().app_config->get("skip_ams_blacklist_check") == "true") {
+    // Fork: filament prohibitions are never enforced; always downgrade them to a critical warning.
+    if (true) {
         const auto& prohibit_items = result.get_prohibition_items();
         if (!prohibit_items.empty()) {
             for (auto prohibit_item : prohibit_items) {
